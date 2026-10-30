@@ -14,7 +14,7 @@ export const surfaceCustomization: Components<Theme> = {
     styleOverrides: {
       root: {
         borderRadius: '20px',
-        backgroundColor: 'white',
+        backgroundColor: '#F5F7F9',
         padding: '0px',
         border: '1px solid #E4E7EC'
       }

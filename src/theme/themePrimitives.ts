@@ -90,8 +90,8 @@ export const red = {
 }
 
 export const color = {
-  prime: '#FB6805',
-  grey: '#5E5E5E',
+  prime: '#28C5EE',
+  grey: '#A1AEBC',
   white: 'white'
 }
 
@@ -119,16 +119,10 @@ export const colorSchemes = {
       light: '#D0C094',
       dark: '#695D48'
     },
-    divider: '#F0F2F5',
     background: {
-      default: 'white',
+      default: '#F5F7F9',
       paper: 'hsl(220, 30%, 7%)'
     },
-    text: {
-      primary: 'hsl(0, 0%, 100%)',
-      secondary: gray[400]
-    },
-    button: {},
     action: {
       hover: alpha(gray[600], 0.2),
       selected: alpha(gray[600], 0.3)

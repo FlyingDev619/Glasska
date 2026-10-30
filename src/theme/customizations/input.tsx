@@ -90,81 +90,23 @@ export const inputCustomization: Components<Theme> = {
         textAlign: 'left',
         variants: [
           {
-            props: { color: 'primary' },
+            props: {
+              variant: 'h5'
+            },
             style: {
-              color: 'white'
+              fontSize: '24px',
+              lineHeight: '28px',
+              fontWeight: 600
             }
           },
           {
             props: {
-              color: 'secondary'
+              variant: 'h6'
             },
             style: {
-              color: '#797979'
-            }
-          },
-          {
-            props: { color: 'info' },
-            style: {
-              color: color.prime,
-              textShadow: '0px 4px 24px rgba(255, 159, 95, 0.66)'
-            }
-          },
-          {
-            props: {
-              variant: 'h1'
-            },
-            style: {
-              textTransform: 'uppercase',
-              fontFamily: 'Anton',
-              fontSize: '110px',
-              fontWeight: 400,
-              [theme.breakpoints.down('lg')]: {
-                fontSize: '80px'
-              },
-              [theme.breakpoints.down('md')]: {
-                fontSize: '50px'
-              }
-            }
-          },
-          {
-            props: {
-              variant: 'h2'
-            },
-            style: {
-              textAlign: 'center',
-              fontFamily: 'Anton',
-              fontSize: '150px',
-              fontWeight: '400',
-              lineHeight: 'normal',
-              textTransform: 'uppercase',
-              backgroundClip: 'text !important',
-              WebkitBackgroundClip: 'text !important',
-              WebkitTextStroke: '2px transparent',
-              background: '-webkit-linear-gradient(-72deg, #767676, #0D0D0D00)',
-              color: '#0D0D0D',
-              [theme.breakpoints.down('lg')]: {
-                fontSize: '100px'
-              },
-              [theme.breakpoints.down('md')]: {
-                fontSize: '50px'
-              }
-            }
-          },
-          {
-            props: {
-              variant: 'h3'
-            },
-            style: {
-              fontFamily: 'Caesar Dressing',
-              fontSize: '64px',
-              fontWeight: 400,
-              lineHeight: 'normal',
-              textTransform: 'uppercase',
-              textAlign: 'center',
-              [theme.breakpoints.down('lg')]: {
-                fontSize: '32px'
-              }
+              fontSize: '18px',
+              lineHeight: '26px',
+              fontWeight: 600
             }
           },
           {
@@ -172,9 +114,9 @@ export const inputCustomization: Components<Theme> = {
               variant: 'subtitle1'
             },
             style: {
-              fontSize: '20px',
-              lineHeight: '24px',
-              fontWeight: 600
+              fontSize: '14px',
+              lineHeight: '20px',
+              fontWeight: 400
             }
           },
           {
@@ -182,21 +124,19 @@ export const inputCustomization: Components<Theme> = {
               variant: 'subtitle2'
             },
             style: {
-              fontSize: '12px',
-              fontWeight: 400,
+              fontSize: '14px',
               lineHeight: '17px',
-              color: '#47AF2A'
+              fontWeight: 400
             }
           },
           {
             props: {
-              variant: 'caption'
+              variant: 'subheader1'
             },
             style: {
-              fontSize: '10px',
-              fontWeight: 400,
-              lineHeight: '14px',
-              color: '#5B6581'
+              fontSize: '14px',
+              lineHeight: '17px',
+              fontWeight: 500
             }
           },
           {
@@ -205,9 +145,8 @@ export const inputCustomization: Components<Theme> = {
             },
             style: {
               fontSize: '14px',
-              fontWeight: 500,
               lineHeight: '20px',
-              color: '#5B6581'
+              fontWeight: 500
             }
           },
           {
@@ -215,10 +154,9 @@ export const inputCustomization: Components<Theme> = {
               variant: 'body2'
             },
             style: {
-              fontSize: '14px',
-              fontWeight: 600,
-              lineHeight: '20px',
-              color: '#081526'
+              fontSize: '20px',
+              lineHeight: '24px',
+              fontWeight: 600
             }
           }
         ]
