@@ -1,7 +1,7 @@
 import { Box } from '@mui/material'
 
 import { SidebarMenuItems } from '@/constants'
-import SidebarList from '@/components/SidebarList'
+import SidebarList from '@/components/List/SidebarList'
 import Profile from '@/components/Profile'
 
 export default function SidebarMenu() {

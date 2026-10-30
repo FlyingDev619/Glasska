@@ -1,6 +1,6 @@
 import { Box, Divider } from '@mui/material'
 import { SidebarNavItems, SidebarIntegrationItems } from '@/constants'
-import SidebarList from '@/components/SidebarList'
+import SidebarList from '@/components/List/SidebarList'
 
 export default function SidebarNav() {
   return (

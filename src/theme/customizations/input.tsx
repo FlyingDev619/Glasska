@@ -173,8 +173,8 @@ export const inputCustomization: Components<Theme> = {
             },
             style: {
               fontSize: '20px',
-              lineHeight: '32px',
-              fontWeight: 400
+              lineHeight: '24px',
+              fontWeight: 600
             }
           },
           {
@@ -182,9 +182,10 @@ export const inputCustomization: Components<Theme> = {
               variant: 'subtitle2'
             },
             style: {
-              fontSize: '16px',
+              fontSize: '12px',
               fontWeight: 400,
-              lineHeight: '24px'
+              lineHeight: '17px',
+              color: '#47AF2A'
             }
           },
           {
@@ -192,8 +193,10 @@ export const inputCustomization: Components<Theme> = {
               variant: 'caption'
             },
             style: {
-              fontSize: '14px',
-              lineHeight: '20px'
+              fontSize: '10px',
+              fontWeight: 400,
+              lineHeight: '14px',
+              color: '#5B6581'
             }
           },
           {
@@ -206,8 +209,34 @@ export const inputCustomization: Components<Theme> = {
               lineHeight: '20px',
               color: '#5B6581'
             }
+          },
+          {
+            props: {
+              variant: 'body2'
+            },
+            style: {
+              fontSize: '14px',
+              fontWeight: 600,
+              lineHeight: '20px',
+              color: '#081526'
+            }
           }
         ]
+      })
+    }
+  },
+  MuiChip: {
+    styleOverrides: {
+      root: ({ theme }) => ({
+        borderRadius: '10px',
+        height: '17px',
+        font: '400 12px / 17px Inter',
+        '& .MuiChip-icon': {
+          margin: 0
+        },
+        '& .MuiChip-label': {
+          padding: 0
+        }
       })
     }
   }

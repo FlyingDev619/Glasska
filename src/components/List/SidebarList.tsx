@@ -4,7 +4,7 @@ import ListSubheader from '@mui/material/ListSubheader'
 
 import { SidebarItem } from '@/constants'
 
-import { NavItem } from './core/NavItem'
+import { NavItem } from './NavItem'
 
 export default function SidebarList(props: { items: SidebarItem[]; hasSubHeader: boolean }) {
   return (

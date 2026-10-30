@@ -18,11 +18,8 @@ export const NavItem = ({ item }: { item: SidebarItem }) => {
           label={item.chipCount}
           size='small'
           sx={{
-            borderRadius: '10px',
-            px: 0,
-            width: 'fit-content',
+            px: 1,
             bgcolor: '#E4E7EC',
-            font: '400 12px / 17px Inter',
             color: '#5B6581'
           }}
         />

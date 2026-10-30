@@ -1,6 +1,6 @@
 import { Box } from '@mui/material'
 
-import Logo from '@/components/core/Logo'
+import Logo from '@/components/Logo'
 import SidebarNav from './SidebarNav'
 
 export default function SidebarMain() {
