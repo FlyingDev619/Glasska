@@ -1,9 +1,12 @@
-export const routers = {
-  LANDING: '/',
-  MENTORS: '/mentors',
-  MENTOR_DETAIL: '/mentors/:id',
-  SESSIONS: '/sessions',
-  SIGN_IN: '/sign-in'
-}
+import { SidebarNameType } from './sidebar'
 
-export const mentorPath = (id: string) => `${routers.MENTORS}/${id}`
+export const routers: { [key in SidebarNameType]: string } = {
+  Dashboard: '/',
+  'Order Management': '/order',
+  Schedule: '/schedule',
+  'Customer Management': '/customer',
+  Employee: '/employee',
+  Notifications: '/notifications',
+  'Google Drive': '/google',
+  Paypal: '/paypal'
+}
