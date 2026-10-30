@@ -126,7 +126,8 @@ export const inputCustomization: Components<Theme> = {
             style: {
               fontSize: '14px',
               lineHeight: '17px',
-              fontWeight: 400
+              fontWeight: 400,
+              color: '#475367'
             }
           },
           {
@@ -175,6 +176,13 @@ export const inputCustomization: Components<Theme> = {
         '& .MuiChip-label': {
           padding: 0
         }
+      })
+    }
+  },
+  MuiCard: {
+    styleOverrides: {
+      root: ({ theme }) => ({
+        backgroundColor: 'white'
       })
     }
   }

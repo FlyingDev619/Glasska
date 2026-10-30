@@ -10,7 +10,7 @@ export default function Profile() {
         <Button variant='secondary' sx={{ p: 0, justifyContent: 'flex-start', textAlign: 'left' }}>
           Admin Manager
         </Button>
-        <Typography variant='body1' sx={{ flexGrow: 1 }}>
+        <Typography variant='subtitle2' sx={{ flexGrow: 1 }}>
           admin1@glasska.com
         </Typography>
       </Box>

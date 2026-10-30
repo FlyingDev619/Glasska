@@ -10,7 +10,7 @@ export const NavItem = ({ item }: { item: SidebarItem }) => {
       to={item.url}
     >
       <Box component='img' src={item.image} alt={item.label} sx={{ width: 20, height: 20 }} />
-      <Typography variant='body1' sx={{ flexGrow: 1 }}>
+      <Typography variant='subtitle1' sx={{ flexGrow: 1, color: '#5B6581' }}>
         {item.label}
       </Typography>
       {item.chipCount && (

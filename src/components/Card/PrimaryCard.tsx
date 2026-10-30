@@ -1,7 +1,7 @@
 import { Avatar, Box, Card, CardHeader, IconButton, Typography } from '@mui/material'
 
 import { StatusType } from '@/constants/dashboard'
-import PercentChip from '../Chip/PercentChip'
+import PercentChip from '@/components/Chip/PercentChip'
 
 export const PrimaryCard = (props: { caption: string; body: string; icon: string; status?: StatusType }) => {
   return (
@@ -15,9 +15,13 @@ export const PrimaryCard = (props: { caption: string; body: string; icon: string
       }}
     >
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
-        <Typography variant='body1'>{props.caption}</Typography>
-        <Typography variant='subtitle1'>{props.body}</Typography>
-        {props.status ? <PercentChip /> : <></>}
+        <Typography variant='subtitle1' sx={{ color: '#475367' }}>
+          {props.caption}
+        </Typography>
+        <Typography variant='body2' sx={{ color: '#5B6581' }}>
+          {props.body}
+        </Typography>
+        {props.status ? <PercentChip /> : <Box sx={{ color: 'white' }}>.</Box>}
       </Box>
       <Avatar src={props.icon} sx={{ p: 1, width: '40px', height: '40px', bgcolor: '#F5F7F9' }} />
     </Card>

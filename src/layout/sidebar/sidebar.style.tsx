@@ -9,5 +9,6 @@ export const SidebarContainer = styled(Container)(({ theme }) => ({
   borderRight: 1,
   borderStyle: 'solid',
   borderColor: '#E4E7EC',
-  width: '272px'
+  width: '272px',
+  backgroundColor: 'white'
 }))

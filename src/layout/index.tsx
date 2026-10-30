@@ -6,7 +6,7 @@ import Sidebar from './sidebar'
 
 export default function Layout() {
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'row', minHeight: '100vh' }}>
+    <Box sx={{ display: 'flex', flexDirection: 'row', minHeight: '100vh', backgroundColor: '#F5F7F9' }}>
       <Sidebar />
       <Container component='main' sx={{ flex: 1, py: { md: 3 } }}>
         <Suspense

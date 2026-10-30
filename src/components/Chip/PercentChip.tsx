@@ -17,7 +17,9 @@ export default function PercentChip() {
           color: '#47AF2A'
         }}
       />
-      <Typography variant='subtitle2'>Healthy</Typography>
+      <Typography variant='subtitle2' sx={{ color: '#47AF2A' }}>
+        Healthy
+      </Typography>
     </Box>
   )
 }
