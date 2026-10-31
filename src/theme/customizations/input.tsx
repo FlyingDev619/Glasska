@@ -84,6 +84,21 @@ export const inputCustomization: Components<Theme> = {
       }
     }
   },
+  MuiSelect: {
+    styleOverrides: {
+      root: ({}) => ({
+        borderRadius: '8px',
+        borderColor: '#E4E7EC',
+        padding: '8px 12px',
+        '& .MuiSelect-select': {
+          padding: 0,
+          backgroundColor: 'white',
+          font: '500 14px / 20px Inter',
+          color: '#5B6581'
+        }
+      })
+    }
+  },
   MuiTypography: {
     styleOverrides: {
       root: ({ theme }) => ({
