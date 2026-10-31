@@ -157,11 +157,10 @@ export default function OverviewChart() {
         ],
         labels: {
           style: {
-            colors: '#A1AEBC',
             fontSize: '16px',
             fontFamily: 'Inter',
             fontWeight: 500,
-            font: '500 16px / 24px Inter'
+            colors: '#A1AEBC'
           }
         },
         axisBorder: {
@@ -177,11 +176,10 @@ export default function OverviewChart() {
             return val
           },
           style: {
-            colors: '#5B6581',
             fontSize: '14px',
             fontFamily: 'Inter',
             fontWeight: 500,
-            font: '500 14px / 24px Inter'
+            colors: '#5B6581'
           }
         }
       },
