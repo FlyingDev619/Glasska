@@ -1,61 +1,30 @@
-import { Box } from '@mui/material'
+import { Box, Typography, useMediaQuery, useTheme } from '@mui/material'
 import React from 'react'
 import ReactApexChart from 'react-apexcharts'
-import './OpportunityLegend.css'
+
+import PrimaryChip from '@/components/Chip/PrimaryChip'
 
 export default function OpportunityChart() {
-  // Using React.useMemo instead of useState because the data isn't changing
+  const theme = useTheme()
+  const isTablet = useMediaQuery(theme.breakpoints.down(1288))
+  const isMobile = useMediaQuery(theme.breakpoints.down(555))
+
   const chartConfig = React.useMemo(() => {
     return {
-      series: [2574, 525, 522, 123],
+      series: [123, 522, 525, 2574],
       options: {
         chart: {
           width: '100%',
           height: 'auto',
           type: 'pie'
         },
-        colors: ['#28C5EE', '#47AF2A', '#695D48', '#D0C094'],
+        colors: ['#D0C094', '#695D48', '#47AF2A', '#28C5EE'],
         dataLabels: {
           enabled: false
         },
-        labels: ['All Territories', 'United States', 'Rest Of The World', 'Not Specified'],
+        labels: ['Not Specified', 'Rest Of The World', 'United States', 'All Territories'],
         legend: {
-          show: true,
-          position: 'left',
-          markers: {
-            width: 0, // Hide native marker
-            height: 0,
-            size: 0
-          },
-          itemMargin: {
-            vertical: 32
-          },
-          formatter: function (seriesName, opts) {
-            // Extract the exact value and color for this slice
-            const value = opts.w.globals.series[opts.seriesIndex]
-            const color = opts.w.globals.colors[opts.seriesIndex]
-
-            // Helper function to convert hex to rgba for the pill background
-            const hexToRgba = (hex, alpha = 0.15) => {
-              const r = parseInt(hex.slice(1, 3), 16)
-              const g = parseInt(hex.slice(3, 5), 16)
-              const b = parseInt(hex.slice(5, 7), 16)
-              return `rgba(${r}, ${g}, ${b}, ${alpha})`
-            }
-
-            const bgColor = hexToRgba(color, 0.12)
-
-            // Return custom HTML structure
-            return `
-              <div class="custom-legend-container">
-                <div class="legend-pill" style="background-color: ${bgColor}; color: ${color};">
-                  <span class="legend-dot" style="background-color: ${color};"></span>
-                  ${seriesName}
-                </div>
-                <div class="legend-value">${value.toLocaleString()}</div>
-              </div>
-            `
-          }
+          show: false
         },
         plotOptions: {
           pie: {
@@ -66,15 +35,6 @@ export default function OpportunityChart() {
             }
           }
         },
-        title: {
-          text: 'Last synced 20 minutes ago',
-          style: {
-            fontSize: 14,
-            fontFamily: 'Inter',
-            fontWeight: 400,
-            color: '#475367'
-          }
-        },
         tooltip: {
           show: false
         }
@@ -83,8 +43,44 @@ export default function OpportunityChart() {
   }, [])
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', p: 2, minHeight: '320px' }}>
-      <ReactApexChart options={chartConfig.options} series={chartConfig.series} type='pie' />
+    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, p: 2 }}>
+      <Typography variant='subtitle2'>Last synced 20 minutes ago</Typography>
+      <Box
+        sx={{
+          display: 'flex',
+          flexDirection: 'row',
+          justifyContent: isMobile ? 'center' : 'space-between',
+          gap: isTablet ? 1 : '50px'
+        }}
+      >
+        <Box sx={{ display: isMobile ? 'none' : 'flex', flexDirection: 'column', gap: 2 }}>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <PrimaryChip text='All Territories' bgcolor='#DCF6FC' color='#28C5EE' />
+            <Typography variant='body1' sx={{ marginLeft: 3 }}>
+              2574
+            </Typography>
+          </Box>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <PrimaryChip text='United States' bgcolor='#47AF2A14' color='#47AF2A' />
+            <Typography variant='body1' sx={{ marginLeft: 3 }}>
+              525
+            </Typography>
+          </Box>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <PrimaryChip text='Rest Of The World' bgcolor='#695D4814' color='#695D48' />
+            <Typography variant='body1' sx={{ marginLeft: 3 }}>
+              522
+            </Typography>
+          </Box>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <PrimaryChip text='Not Specified' bgcolor='#D0C09414' color='#D0C094' />
+            <Typography variant='body1' sx={{ marginLeft: 3 }}>
+              123
+            </Typography>
+          </Box>
+        </Box>
+        <ReactApexChart options={chartConfig.options} series={chartConfig.series} type='pie' />
+      </Box>
     </Box>
   )
 }

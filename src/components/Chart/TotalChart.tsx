@@ -1,10 +1,14 @@
-import { Box } from '@mui/material'
+import { Box, Typography, useMediaQuery, useTheme } from '@mui/material'
 import React from 'react'
 import ReactApexChart from 'react-apexcharts'
-import './TotalLegend.css'
+
+import PrimaryChip from '@/components/Chip/PrimaryChip'
 
 export default function TotalChart() {
-  // Using React.useMemo instead of useState because the data isn't changing
+  const theme = useTheme()
+  const isTablet = useMediaQuery(theme.breakpoints.down(1288))
+  const isMobile = useMediaQuery(theme.breakpoints.down(555))
+
   const chartConfig = React.useMemo(() => {
     return {
       series: [2574, 150],
@@ -18,42 +22,7 @@ export default function TotalChart() {
         },
         labels: ['Not Specified', 'Welcome'],
         legend: {
-          show: true,
-          position: 'left',
-          markers: {
-            width: 0, // Hide native marker
-            height: 0,
-            size: 0
-          },
-          itemMargin: {
-            vertical: 32
-          },
-          formatter: function (seriesName, opts) {
-            // Extract the exact value and color for this slice
-            const value = opts.w.globals.series[opts.seriesIndex]
-            const color = opts.w.globals.colors[opts.seriesIndex]
-
-            // Helper function to convert hex to rgba for the pill background
-            const hexToRgba = (hex, alpha = 0.15) => {
-              const r = parseInt(hex.slice(1, 3), 16)
-              const g = parseInt(hex.slice(3, 5), 16)
-              const b = parseInt(hex.slice(5, 7), 16)
-              return `rgba(${r}, ${g}, ${b}, ${alpha})`
-            }
-
-            const bgColor = hexToRgba(color, 0.12)
-
-            // Return custom HTML structure
-            return `
-              <div class="custom-legend-container">
-                <div class="legend-pill" style="background-color: ${bgColor}; color: ${color};">
-                  <span class="legend-dot" style="background-color: ${color};"></span>
-                  ${seriesName}
-                </div>
-                <div class="legend-value">${value.toLocaleString()}</div>
-              </div>
-            `
-          }
+          show: false
         },
         plotOptions: {
           pie: {
@@ -100,15 +69,14 @@ export default function TotalChart() {
             }
           }
         },
-        title: {
-          text: 'Last synced 20 minutes ago',
-          style: {
-            fontSize: 14,
-            fontFamily: 'Inter',
-            fontWeight: 400,
-            color: '#475367'
+        responsive: [
+          {
+            breakpoint: 300, // applies when viewport width < 768 px
+            options: {
+              width: 200
+            }
           }
-        },
+        ],
         tooltip: {
           show: false
         }
@@ -117,8 +85,32 @@ export default function TotalChart() {
   }, [])
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', p: 2 }}>
-      <ReactApexChart options={chartConfig.options} series={chartConfig.series} type='donut' />
+    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, p: 2 }}>
+      <Typography variant='subtitle2'>Last synced 20 minutes ago</Typography>
+      <Box
+        sx={{
+          display: 'flex',
+          flexDirection: 'row',
+          justifyContent: isMobile ? 'center' : 'space-between',
+          gap: isTablet ? 1 : '50px'
+        }}
+      >
+        <Box sx={{ display: isMobile ? 'none' : 'flex', flexDirection: 'column', justifyContent: 'center', gap: 2 }}>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <PrimaryChip text='All Territories' bgcolor='#FFF6ED' color='#695D48' />
+            <Typography variant='body1' sx={{ marginLeft: 3 }}>
+              2574
+            </Typography>
+          </Box>
+          <Box sx={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <PrimaryChip text='United States' bgcolor='#47AF2A14' color='#47AF2A' />
+            <Typography variant='body1' sx={{ marginLeft: 3 }}>
+              150
+            </Typography>
+          </Box>
+        </Box>
+        <ReactApexChart options={chartConfig.options} series={chartConfig.series} type='donut' />
+      </Box>
     </Box>
   )
 }
