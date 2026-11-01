@@ -174,7 +174,10 @@ export const inputCustomization: Components<Theme> = {
   MuiCard: {
     styleOverrides: {
       root: ({ theme }) => ({
-        backgroundColor: 'white'
+        backgroundColor: 'white',
+        '& .MuiCardHeader-avatar': {
+          margin: 0
+        }
       })
     }
   }

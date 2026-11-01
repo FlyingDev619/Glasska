@@ -13,7 +13,7 @@ export const surfaceCustomization: Components<Theme> = {
   MuiPaper: {
     styleOverrides: {
       root: {
-        borderRadius: '20px',
+        borderRadius: '16px',
         backgroundColor: '#F5F7F9',
         padding: '0px',
         border: '1px solid #E4E7EC'
