@@ -9,6 +9,8 @@ export const SidebarContainer = styled(Container)(({ theme }) => ({
   borderRight: 1,
   borderStyle: 'solid',
   borderColor: '#E4E7EC',
-  width: '272px',
-  backgroundColor: 'white'
+  minWidth: '272px',
+  maxWidth: '272px !important',
+  backgroundColor: 'white',
+  [theme.breakpoints.down('lg')]: { minWidth: 0, width: 'fit-content' }
 }))

@@ -6,7 +6,16 @@ import Profile from '@/components/Profile'
 
 export default function SidebarMenu() {
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', gap: 2, width: '100%' }}>
+    <Box
+      sx={{
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'flex-start',
+        alignItems: 'center',
+        gap: 2,
+        width: '100%'
+      }}
+    >
       <SidebarList items={SidebarMenuItems} hasSubHeader={false} />
       <Profile />
     </Box>
