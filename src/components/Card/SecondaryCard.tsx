@@ -8,7 +8,15 @@ export default function SecondaryCard(props: {
   const FilterComponent = props.filterComponent
   const BodyComponent = props.bodyComponent
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', borderRadius: '12px', bgcolor: 'white' }}>
+    <Box
+      sx={{
+        display: 'flex',
+        flexDirection: 'column',
+        borderRadius: '12px',
+        height: '100%',
+        bgcolor: 'white'
+      }}
+    >
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', p: 2 }}>
         <Typography variant='h6' color='#101928'>
           {props.cardTitle}

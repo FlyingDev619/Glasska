@@ -47,40 +47,15 @@ export const inputCustomization: Components<Theme> = {
   MuiIconButton: {
     styleOverrides: {
       root: {
-        borderRadius: '1000px !important',
-        border: 'none !important',
-        padding: '8px',
-        backgroundColor: 'rgba(255, 255, 255, 0.08)',
+        borderRadius: '8px !important',
+        border: '1px solid, #E4E7EC',
+        p: 1,
         width: 'fit-content',
         height: 'fit-content',
-        color: 'white',
-        variants: [
-          {
-            props: {
-              color: 'primary'
-            },
-            style: {
-              border: '1.5px solid #fff !important',
-              borderRadius: '6px !important',
-              backgroundColor: 'transparent'
-            }
-          },
-          {
-            props: {
-              size: 'small'
-            },
-            style: {
-              padding: '12px',
-              borderRadius: '0px !important',
-              border: '1.5px solid white !important',
-              backgroundColor: 'transparent',
-              ':hover': {
-                opacity: 0.7,
-                backgroundColor: '#252525'
-              }
-            }
-          }
-        ]
+        backgroundColor: 'white',
+        color: '#5B6581',
+
+        variants: []
       }
     }
   },
@@ -189,7 +164,9 @@ export const inputCustomization: Components<Theme> = {
           margin: 0
         },
         '& .MuiChip-label': {
-          padding: 0
+          padding: 0,
+          fontWeight: 500,
+          fontSize: 12
         }
       })
     }

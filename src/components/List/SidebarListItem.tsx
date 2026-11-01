@@ -3,7 +3,7 @@ import { NavLink } from 'react-router'
 
 import { SidebarItem } from '@/constants'
 
-export const NavItem = ({ item }: { item: SidebarItem }) => {
+export const SidebarListItem = ({ item }: { item: SidebarItem }) => {
   return (
     <NavLink
       style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 16px', textDecoration: 'none' }}

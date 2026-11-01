@@ -1,24 +1,28 @@
 import { Box, Chip, Typography } from '@mui/material'
 
-import PercentChipSvg from '@/assets/svg/Icon-left.svg'
-
-export default function PercentChip() {
+export default function PercentChip(props: {
+  icon?: string
+  chipLabel: string
+  label: string
+  bgColor: string
+  color: string
+}) {
   return (
     <Box sx={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
       <Chip
-        icon={<Box component='img' src={PercentChipSvg} />}
-        label='5%'
+        icon={props.icon ? <Box component='img' src={props.icon} /> : null}
+        label={props.chipLabel}
         size='small'
         sx={{
           display: 'flex',
           gap: '2px',
           px: 0.5,
-          bgcolor: '#E7F6EC',
-          color: '#47AF2A'
+          bgcolor: props.bgColor,
+          color: props.color
         }}
       />
-      <Typography variant='subtitle2' sx={{ color: '#47AF2A' }}>
-        Healthy
+      <Typography variant='subtitle2' sx={{ color: props.color }}>
+        {props.label}
       </Typography>
     </Box>
   )
