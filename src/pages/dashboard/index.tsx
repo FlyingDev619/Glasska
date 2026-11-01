@@ -8,7 +8,7 @@ export default function Dashboard() {
     <DashboardContainer disableGutters>
       <DashboardHeader />
       <DashboardCards />
-      {/* <DashboardCharts /> */}
+      <DashboardCharts />
     </DashboardContainer>
   )
 }

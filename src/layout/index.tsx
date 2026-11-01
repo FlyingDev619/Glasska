@@ -1,10 +1,13 @@
 import { Suspense } from 'react'
 import { Outlet } from 'react-router'
-import { Box, CircularProgress, Container } from '@mui/material'
+import { Box, CircularProgress, Container, useMediaQuery, useTheme } from '@mui/material'
 
 import Sidebar from './sidebar'
 
 export default function Layout() {
+  const theme = useTheme()
+  const isMobile = useMediaQuery(theme.breakpoints.down('lg'))
+
   return (
     <Box
       sx={{
@@ -15,7 +18,7 @@ export default function Layout() {
       }}
     >
       <Sidebar />
-      <Container component='main' sx={{ py: 3 }}>
+      <Container component='main' sx={{ width: isMobile ? 'calc(100% - 52px)' : 'calc(100% - 272px)', py: 3 }}>
         <Suspense
           fallback={
             <Box sx={{ display: 'flex', justifyContent: 'center', py: 10 }}>

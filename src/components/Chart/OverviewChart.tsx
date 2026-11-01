@@ -194,7 +194,7 @@ export default function OverviewChart() {
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, p: 2 }}>
-      <Box sx={{ display: 'flex', flexDirection: 'row', gap: '16px' }}>
+      <Box sx={{ display: 'flex', flexDirection: 'row', flexWrap: 'wrap', gap: '16px' }}>
         <PrimaryChip text='Overdue' bgcolor='#DCF6FC' color='#28C5EE' />
         <PrimaryChip text='Completed' bgcolor='#47AF2A29' color='#47AF2A' />
         <PrimaryChip text='Total Task' bgcolor='#D0C09429' color='#AC9B6D' />
