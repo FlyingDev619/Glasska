@@ -1,7 +1,7 @@
 import { Box } from '@mui/material'
 import React from 'react'
 import ReactApexChart from 'react-apexcharts'
-import './Legend.css'
+import './OpportunityLegend.css'
 
 export default function OpportunityChart() {
   // Using React.useMemo instead of useState because the data isn't changing
