@@ -18,7 +18,7 @@ export default function DashboardCharts() {
         <Grid size={12}>
           <SecondaryCard cardTitle='Order Overview' filterComponent={TimeSelect} bodyComponent={OverviewChart} />
         </Grid>
-        {/* <Grid size={isMobile ? 12 : 6}>
+        <Grid size={isMobile ? 12 : 6}>
           <SecondaryCard cardTitle='Territory Wise Sales' filterComponent={TimeSelect} bodyComponent={SaleChart} />
         </Grid>
         <Grid size={isMobile ? 12 : 6}>
@@ -28,7 +28,7 @@ export default function DashboardCharts() {
             bodyComponent={NotificationList}
           />
         </Grid>
-        <Grid size={isMobile ? 12 : 6}>
+        {/* <Grid size={isMobile ? 12 : 6}>
           <SecondaryCard
             cardTitle='Territory Wise Opportunity'
             filterComponent={TimeSelect}
