@@ -1,16 +1,13 @@
-import { Box, useMediaQuery, useTheme } from '@mui/material'
+import { Stack } from '@mui/material'
 
 import Logo from '@/components/Logo'
 import SidebarNav from './SidebarNav'
 
 export default function SidebarMain() {
-  const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('lg'))
-
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', alignItems: 'center' }}>
+    <Stack sx={{ justifyContent: 'flex-start', alignItems: 'center', width: '100%' }}>
       <Logo />
       <SidebarNav />
-    </Box>
+    </Stack>
   )
 }

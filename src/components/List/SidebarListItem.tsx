@@ -5,7 +5,7 @@ import { SidebarItem } from '@/constants'
 
 export const SidebarListItem = ({ item }: { item: SidebarItem }) => {
   const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('lg'))
+  const isTablet = useMediaQuery(theme.breakpoints.down('lg'))
 
   return (
     <NavLink
@@ -13,20 +13,20 @@ export const SidebarListItem = ({ item }: { item: SidebarItem }) => {
       to={item.url}
     >
       <Box component='img' src={item.image} alt={item.label} sx={{ width: 20, height: 20 }} />
-      {!isMobile && (
-        <Typography variant='subtitle1' sx={{ flexGrow: 1, color: '#5B6581' }}>
+      {!isTablet && (
+        <Typography variant='subtitle1' sx={theme => ({ flexGrow: 1, color: theme.palette.secondary.main })}>
           {item.label}
         </Typography>
       )}
-      {!isMobile && item.chipCount && (
+      {!isTablet && item.chipCount && (
         <Chip
           label={item.chipCount}
           size='small'
-          sx={{
+          sx={theme => ({
             px: 1,
-            bgcolor: '#E4E7EC',
-            color: '#5B6581'
-          }}
+            bgcolor: theme.palette.background.paper,
+            color: theme.palette.secondary.main
+          })}
         />
       )}
     </NavLink>

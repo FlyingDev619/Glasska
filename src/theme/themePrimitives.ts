@@ -23,8 +23,6 @@ declare module '@mui/material/styles' {
   interface Palette {
     baseShadow: string
   }
-
-  interface PaletteOptions {}
 }
 
 export const brand = {
@@ -145,7 +143,7 @@ export const colorSchemes = {
       },
       background: {
         default: '#F5F7F9',
-        light: '#E4E7EC'
+        paper: '#E4E7EC'
       },
       action: {
         hover: alpha(grey[600], 0.2),

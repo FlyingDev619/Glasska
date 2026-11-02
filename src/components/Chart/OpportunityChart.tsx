@@ -1,15 +1,23 @@
-import { Box, Typography, useMediaQuery, useTheme } from '@mui/material'
-import React from 'react'
+import { Box, Stack, Typography, useMediaQuery, useTheme } from '@mui/material'
+import React, { useState } from 'react'
 import ReactApexChart from 'react-apexcharts'
+import type { ApexOptions } from 'apexcharts'
 
-import PrimaryChip from '@/components/Chip/PrimaryChip'
+import Legend from './Legend'
 
 export default function OpportunityChart() {
   const theme = useTheme()
   const isTablet = useMediaQuery(theme.breakpoints.down(1288))
   const isMobile = useMediaQuery(theme.breakpoints.down(555))
 
-  const chartConfig = React.useMemo(() => {
+  const [opportunity, setOpportunity] = useState([
+    { text: 'All Territories', bgColor: '#DCF6FC', color: '#28C5EE', number: 2574 },
+    { text: 'United States', bgColor: '#47AF2A14', color: '#47AF2A', number: 525 },
+    { text: 'Rest Of The World', bgColor: '#695D4814', color: '#695D48', number: 522 },
+    { text: 'Not Specified', bgColor: '#D0C09414', color: '#D0C094', number: 123 }
+  ])
+
+  const chartConfig = React.useMemo((): { series: number[]; options: ApexOptions } => {
     return {
       series: [123, 522, 525, 2574],
       options: {
@@ -36,51 +44,29 @@ export default function OpportunityChart() {
           }
         },
         tooltip: {
-          show: false
+          enabled: false
         }
       }
     }
   }, [])
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, p: 2 }}>
+    <Stack direction='column' sx={{ gap: 2, p: 2 }}>
       <Typography variant='subtitle2'>Last synced 20 minutes ago</Typography>
-      <Box
+      <Stack
+        direction={'row'}
         sx={{
-          display: 'flex',
-          flexDirection: 'row',
           justifyContent: isMobile ? 'center' : 'space-between',
-          gap: isTablet ? 1 : '50px'
+          gap: isTablet ? '8px' : '50px'
         }}
       >
         <Box sx={{ display: isMobile ? 'none' : 'flex', flexDirection: 'column', gap: 2 }}>
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            <PrimaryChip text='All Territories' bgcolor='#DCF6FC' color='#28C5EE' />
-            <Typography variant='body1' sx={{ marginLeft: 3 }}>
-              2574
-            </Typography>
-          </Box>
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            <PrimaryChip text='United States' bgcolor='#47AF2A14' color='#47AF2A' />
-            <Typography variant='body1' sx={{ marginLeft: 3 }}>
-              525
-            </Typography>
-          </Box>
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            <PrimaryChip text='Rest Of The World' bgcolor='#695D4814' color='#695D48' />
-            <Typography variant='body1' sx={{ marginLeft: 3 }}>
-              522
-            </Typography>
-          </Box>
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            <PrimaryChip text='Not Specified' bgcolor='#D0C09414' color='#D0C094' />
-            <Typography variant='body1' sx={{ marginLeft: 3 }}>
-              123
-            </Typography>
-          </Box>
+          {opportunity.map(item => (
+            <Legend key={item.text} text={item.text} bgColor={item.bgColor} color={item.color} number={item.number} />
+          ))}
         </Box>
         <ReactApexChart options={chartConfig.options} series={chartConfig.series} type='pie' />
-      </Box>
-    </Box>
+      </Stack>
+    </Stack>
   )
 }

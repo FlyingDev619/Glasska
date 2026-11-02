@@ -4,24 +4,28 @@ import CalendarSvg from '@/assets/svg/Calender.svg'
 
 export default function DateCard() {
   const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down('lg'))
-  return (
+  const isTablet = useMediaQuery(theme.breakpoints.down('lg'))
+  
+return (
     <Card sx={{ height: 'fit-content' }}>
       <CardHeader
         avatar={
-          <IconButton sx={{ p: 0 }}>
-            <Avatar src={CalendarSvg} sx={{ p: 1, width: '36px', height: '36px', bgcolor: '#F5F7F9' }} />
+          <IconButton sx={{ border: 0, p: 0 }}>
+            <Avatar
+              src={CalendarSvg}
+              sx={theme => ({ p: 1, width: '36px', height: '36px', bgcolor: theme.palette.background.default })}
+            />
           </IconButton>
         }
-        title={isMobile ? null : <Typography variant='caption'>Today's Date</Typography>}
+        title={!isTablet && <Typography variant='caption'>Today's Date</Typography>}
         subheader={
-          isMobile ? null : (
+          !isTablet && (
             <Typography variant='body1' sx={{ width: '124px' }}>
               1st July, 2023
             </Typography>
           )
         }
-        sx={{ display: 'flex', flexDirection: 'row', gap: isMobile ? 0 : 1, p: 1 }}
+        sx={{ display: 'flex', flexDirection: 'row', gap: isTablet ? 0 : 1, p: 1 }}
       />
     </Card>
   )

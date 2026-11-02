@@ -4,7 +4,7 @@ import { grey, typo } from '../themePrimitives'
 export const inputCustomization: Components<Theme> = {
   MuiTypography: {
     styleOverrides: {
-      root: {
+      root: ({ theme }) => ({
         textAlign: 'left',
         variants: [
           {
@@ -55,7 +55,8 @@ export const inputCustomization: Components<Theme> = {
             style: {
               fontSize: '14px',
               lineHeight: '17px',
-              fontWeight: 500
+              fontWeight: 500,
+              color: theme.palette.secondary.main
             }
           },
           {
@@ -79,7 +80,7 @@ export const inputCustomization: Components<Theme> = {
             }
           }
         ]
-      }
+      })
     }
   },
   MuiButtonBase: {

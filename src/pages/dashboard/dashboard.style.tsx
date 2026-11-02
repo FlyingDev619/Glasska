@@ -1,6 +1,6 @@
 import { Container, styled } from '@mui/material'
 
-export const DashboardContainer = styled(Container)(({ theme }) => ({
+export const DashboardContainer = styled(Container)(() => ({
   display: 'flex',
   flexDirection: 'column',
   gap: '16px',

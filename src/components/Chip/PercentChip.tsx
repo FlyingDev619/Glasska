@@ -1,4 +1,4 @@
-import { Box, Chip, Typography } from '@mui/material'
+import { Box, Chip, Stack, Typography } from '@mui/material'
 
 export default function PercentChip(props: {
   icon?: string
@@ -8,14 +8,13 @@ export default function PercentChip(props: {
   color: string
 }) {
   return (
-    <Box sx={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+    <Stack direction='row' sx={{ alignItems: 'center', gap: '6px' }}>
       <Chip
-        icon={props.icon ? <Box component='img' src={props.icon} /> : null}
+        icon={props.icon ? <Box component='img' src={props.icon} /> : undefined}
         label={props.chipLabel}
         size='small'
         sx={{
-          display: 'flex',
-          gap: '2px',
+          gap: '2.5px',
           px: 0.5,
           bgcolor: props.bgColor,
           color: props.color
@@ -24,6 +23,6 @@ export default function PercentChip(props: {
       <Typography variant='subtitle2' sx={{ color: props.color }}>
         {props.label}
       </Typography>
-    </Box>
+    </Stack>
   )
 }

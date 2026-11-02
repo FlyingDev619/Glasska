@@ -1,4 +1,4 @@
-import { Box, Chip, Typography } from '@mui/material'
+import { Chip } from '@mui/material'
 
 export default function PrimaryChip(props: { text: string; bgcolor: string; color: string }) {
   return (

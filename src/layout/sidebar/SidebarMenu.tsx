@@ -1,4 +1,4 @@
-import { Box } from '@mui/material'
+import { Stack } from '@mui/material'
 
 import { SidebarMenuItems } from '@/constants'
 import SidebarList from '@/components/List/SidebarList'
@@ -6,18 +6,16 @@ import Profile from '@/components/Profile'
 
 export default function SidebarMenu() {
   return (
-    <Box
+    <Stack
       sx={{
-        display: 'flex',
-        flexDirection: 'column',
         justifyContent: 'flex-start',
         alignItems: 'center',
-        gap: 2,
+        spacing: '16px',
         width: '100%'
       }}
     >
       <SidebarList items={SidebarMenuItems} hasSubHeader={false} />
       <Profile />
-    </Box>
+    </Stack>
   )
 }

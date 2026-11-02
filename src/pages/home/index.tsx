@@ -1,5 +1,4 @@
-import { Box, Button, Chip, Grid, Paper, Skeleton, Stack, Typography } from '@mui/material'
-import { Link } from 'react-router'
+import { Chip, Stack, Typography } from '@mui/material'
 
 export default function Home() {
   return (

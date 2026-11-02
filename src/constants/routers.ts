@@ -8,5 +8,8 @@ export const routers: { [key in SidebarNameType]: string } = {
   Employee: '/employee',
   Notifications: '/notifications',
   'Google Drive': '/google',
-  Paypal: '/paypal'
+  Paypal: '/paypal',
+  Settings: '',
+  'Help Center': '',
+  'Refer family & friends': ''
 }

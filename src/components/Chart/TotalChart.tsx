@@ -1,15 +1,21 @@
-import { Box, Typography, useMediaQuery, useTheme } from '@mui/material'
-import React from 'react'
+import { Box, Stack, Typography, useMediaQuery, useTheme } from '@mui/material'
+import React, { useState } from 'react'
 import ReactApexChart from 'react-apexcharts'
+import type { ApexOptions } from 'apexcharts'
 
-import PrimaryChip from '@/components/Chip/PrimaryChip'
+import Legend from './Legend'
 
 export default function TotalChart() {
   const theme = useTheme()
   const isTablet = useMediaQuery(theme.breakpoints.down(1288))
   const isMobile = useMediaQuery(theme.breakpoints.down(555))
 
-  const chartConfig = React.useMemo(() => {
+  const [total, setTotal] = useState([
+    { text: 'Not Specified', bgColor: '#FFF6ED', color: '#695D48', number: 2574 },
+    { text: 'Welcome', bgColor: '#ECFDF3', color: '#47AF2A', number: 150 }
+  ])
+
+  const chartConfig = React.useMemo((): { series: number[]; options: ApexOptions } => {
     return {
       series: [2574, 150],
       options: {
@@ -42,7 +48,7 @@ export default function TotalChart() {
                   fontFamily: 'Inter',
                   color: '#667085',
                   offsetY: 20,
-                  formatter: function (val) {
+                  formatter: function (_) {
                     return 'Total Opportunities'
                   }
                 },
@@ -53,14 +59,14 @@ export default function TotalChart() {
                   color: '#101828',
                   offsetY: -20,
                   formatter: function (val) {
-                    return val
+                    return String(val)
                   }
                 },
                 total: {
                   show: true,
                   label: 'Total',
                   formatter: function (w) {
-                    return w.globals.seriesTotals.reduce((a, b) => {
+                    return w.globals.seriesTotals.reduce((a: string, b: string) => {
                       return a + b
                     }, 0)
                   }
@@ -69,48 +75,30 @@ export default function TotalChart() {
             }
           }
         },
-        responsive: [
-          {
-            breakpoint: 300, // applies when viewport width < 768 px
-            options: {
-              width: 200
-            }
-          }
-        ],
         tooltip: {
-          show: false
+          enabled: false
         }
       }
     }
   }, [])
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2, p: 2 }}>
+    <Stack direction='column' sx={{ gap: 2, p: 2 }}>
       <Typography variant='subtitle2'>Last synced 20 minutes ago</Typography>
-      <Box
+      <Stack
+        direction='row'
         sx={{
-          display: 'flex',
-          flexDirection: 'row',
           justifyContent: isMobile ? 'center' : 'space-between',
           gap: isTablet ? 1 : '50px'
         }}
       >
         <Box sx={{ display: isMobile ? 'none' : 'flex', flexDirection: 'column', justifyContent: 'center', gap: 2 }}>
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            <PrimaryChip text='All Territories' bgcolor='#FFF6ED' color='#695D48' />
-            <Typography variant='body1' sx={{ marginLeft: 3 }}>
-              2574
-            </Typography>
-          </Box>
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            <PrimaryChip text='United States' bgcolor='#47AF2A14' color='#47AF2A' />
-            <Typography variant='body1' sx={{ marginLeft: 3 }}>
-              150
-            </Typography>
-          </Box>
+          {total.map(item => (
+            <Legend key={item.text} text={item.text} bgColor={item.bgColor} color={item.color} number={item.number} />
+          ))}
         </Box>
         <ReactApexChart options={chartConfig.options} series={chartConfig.series} type='donut' />
-      </Box>
-    </Box>
+      </Stack>
+    </Stack>
   )
 }

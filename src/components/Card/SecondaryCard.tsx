@@ -1,30 +1,29 @@
-import { Box, Divider, Typography } from '@mui/material'
+import { Divider, Stack, Typography } from '@mui/material'
+import TimeSelect from '@/components/TimeSelect'
 
-export default function SecondaryCard(props: {
-  cardTitle: string
-  filterComponent: React.FunctionComponent
-  bodyComponent: React.FunctionComponent
-}) {
-  const FilterComponent = props.filterComponent
+import { grey } from '@/theme'
+
+export default function SecondaryCard(props: { cardTitle: string; bodyComponent: React.FunctionComponent }) {
   const BodyComponent = props.bodyComponent
+
   return (
-    <Box
+    <Stack
+      direction='column'
       sx={{
-        display: 'flex',
-        flexDirection: 'column',
+        width: '100%',
         borderRadius: '12px',
         height: '100%',
         bgcolor: 'white'
       }}
     >
-      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', p: 2 }}>
-        <Typography variant='h6' color='#101928'>
+      <Stack direction='row' sx={{ justifyContent: 'space-between', alignItems: 'center', p: 2 }}>
+        <Typography variant='h6' sx={{ color: grey[900] }}>
           {props.cardTitle}
         </Typography>
-        <FilterComponent />
-      </Box>
+        <TimeSelect />
+      </Stack>
       <Divider />
       <BodyComponent />
-    </Box>
+    </Stack>
   )
 }
