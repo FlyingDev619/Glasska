@@ -1,7 +1,5 @@
 import { Components, Theme } from '@mui/material'
 
-import { color } from '../themePrimitives'
-
 export const surfaceCustomization: Components<Theme> = {
   MuiContainer: {
     styleOverrides: {
@@ -13,10 +11,10 @@ export const surfaceCustomization: Components<Theme> = {
   MuiPaper: {
     styleOverrides: {
       root: {
-        borderRadius: '16px',
-        backgroundColor: '#F5F7F9',
         padding: '0px',
-        border: '1px solid #E4E7EC'
+        border: '1px solid #E4E7EC',
+        borderRadius: '16px',
+        backgroundColor: '#F5F7F9'
       }
     }
   }

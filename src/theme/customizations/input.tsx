@@ -1,82 +1,10 @@
 import { Components, Theme } from '@mui/material'
-import { color } from '../themePrimitives'
+import { grey, typo } from '../themePrimitives'
 
 export const inputCustomization: Components<Theme> = {
-  MuiButtonBase: {
-    styleOverrides: {
-      root: {
-        transition: '0.3s !important',
-        ':hover': {
-          opacity: '0.8'
-        }
-      }
-    }
-  },
-  MuiButton: {
-    styleOverrides: {
-      root: ({ theme }) => ({
-        height: 'fit-content !important',
-        textTransform: 'none',
-        '&.Mui-disabled': {
-          color: 'white',
-          border: '1px solid white !important'
-        },
-        variants: [
-          {
-            props: {
-              variant: 'primary'
-            },
-            style: {
-              color: 'white',
-              borderColor: 'white'
-            }
-          },
-          {
-            props: {
-              variant: 'secondary'
-            },
-            style: {
-              color: '#081526',
-              font: '600 14px / 20px Inter'
-            }
-          }
-        ]
-      })
-    }
-  },
-  MuiIconButton: {
-    styleOverrides: {
-      root: {
-        borderRadius: '8px !important',
-        border: '1px solid, #E4E7EC',
-        p: 1,
-        width: 'fit-content',
-        height: 'fit-content',
-        backgroundColor: 'white',
-        color: '#5B6581',
-
-        variants: []
-      }
-    }
-  },
-  MuiSelect: {
-    styleOverrides: {
-      root: ({}) => ({
-        borderRadius: '8px',
-        borderColor: '#E4E7EC',
-        padding: '8px 12px',
-        '& .MuiSelect-select': {
-          padding: 0,
-          backgroundColor: 'white',
-          font: '500 14px / 20px Inter',
-          color: '#5B6581'
-        }
-      })
-    }
-  },
   MuiTypography: {
     styleOverrides: {
-      root: ({ theme }) => ({
+      root: {
         textAlign: 'left',
         variants: [
           {
@@ -117,12 +45,12 @@ export const inputCustomization: Components<Theme> = {
               fontSize: '14px',
               lineHeight: '17px',
               fontWeight: 400,
-              color: '#475367'
+              color: grey[600]
             }
           },
           {
             props: {
-              variant: 'subheader1'
+              variant: 'caption'
             },
             style: {
               fontSize: '14px',
@@ -151,12 +79,82 @@ export const inputCustomization: Components<Theme> = {
             }
           }
         ]
+      }
+    }
+  },
+  MuiButtonBase: {
+    styleOverrides: {
+      root: {
+        transition: '0.3s !important',
+        ':hover': {
+          opacity: '0.8'
+        }
+      }
+    }
+  },
+  MuiButton: {
+    styleOverrides: {
+      root: ({ theme }) => ({
+        height: 'fit-content !important',
+        textTransform: 'none',
+        '&.Mui-disabled': {
+          border: '1px solid white !important',
+          color: 'white'
+        },
+        variants: [
+          {
+            props: {
+              variant: 'primary'
+            },
+            style: {
+              borderColor: 'white',
+              color: 'white'
+            }
+          },
+          {
+            props: {
+              variant: 'secondary'
+            },
+            style: {
+              font: typo.date,
+              color: theme.palette.primary
+            }
+          }
+        ]
+      })
+    }
+  },
+  MuiIconButton: {
+    styleOverrides: {
+      root: ({ theme }) => ({
+        p: 1,
+        border: '1px solid #E4E7EC',
+        borderRadius: '8px !important',
+        width: 'fit-content',
+        height: 'fit-content',
+        backgroundColor: 'white',
+        color: theme.palette.secondary.main
+      })
+    }
+  },
+  MuiSelect: {
+    styleOverrides: {
+      root: ({ theme }) => ({
+        padding: '8px 12px',
+        borderRadius: '8px',
+        borderColor: '#E4E7EC',
+        '& .MuiSelect-select': {
+          padding: 0,
+          backgroundColor: 'white',
+          font: typo.body1,
+          color: theme.palette.secondary.main
+        }
       })
     }
   },
   MuiChip: {
     styleOverrides: {
-      root: ({ theme }) => ({
+      root: {
         borderRadius: '10px',
         height: '17px',
         font: '400 12px / 17px Inter',
@@ -165,20 +163,20 @@ export const inputCustomization: Components<Theme> = {
         },
         '& .MuiChip-label': {
           padding: 0,
-          fontWeight: 500,
-          fontSize: 12
+          fontSize: 12,
+          fontWeight: 500
         }
-      })
+      }
     }
   },
   MuiCard: {
     styleOverrides: {
-      root: ({ theme }) => ({
+      root: {
         backgroundColor: 'white',
         '& .MuiCardHeader-avatar': {
           margin: 0
         }
-      })
+      }
     }
   }
 }

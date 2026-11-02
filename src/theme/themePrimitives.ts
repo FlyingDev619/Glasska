@@ -5,7 +5,8 @@ declare module '@mui/material/Paper' {
     highlighted: true
   }
 }
-declare module '@mui/material/styles/createPalette' {
+
+declare module '@mui/material/styles' {
   interface PaletteColor {
     50: string
     100: string
@@ -22,6 +23,8 @@ declare module '@mui/material/styles/createPalette' {
   interface Palette {
     baseShadow: string
   }
+
+  interface PaletteOptions {}
 }
 
 export const brand = {
@@ -37,7 +40,7 @@ export const brand = {
   900: 'hsl(210, 100%, 21%)'
 }
 
-export const gray = {
+export const grey = {
   50: 'hsl(220, 35%, 97%)',
   100: 'hsl(220, 30%, 94%)',
   200: 'hsl(220, 20%, 88%)',
@@ -91,43 +94,65 @@ export const red = {
 
 export const color = {
   prime: '#28C5EE',
+  green: '#47AF2A',
   grey: '#A1AEBC',
+  orange: '#FC7138',
   white: 'white'
 }
 
+export const typo = {
+  h5: '600 24px / 28px Inter',
+  h6: '600 18px / 26px Inter',
+  title1: '400 10px / 14px Inter',
+  title2: '500 14px / 24px Inter',
+  title3: '500 16px / 24px Inter',
+  subtitle1: '500 14px / 20px Inter',
+  subtitle2: '400 14px / 17px Inter',
+  subheader1: '500 14px / 17px Inter',
+  body1: '500 14px / 20px Inter',
+  body2: '600 14px / 17px Inter',
+  body3: '600 20px / 24px Inter',
+  chip1: '500 12px / 17px Inter',
+  chip2: '500 12px / 17px Inter',
+  date: '600 14px / 20px Inter'
+}
+
 export const colorSchemes = {
-  palette: {
-    primary: {
-      main: '#081526'
-    },
-    secondary: {
-      main: '#5B6581'
-    },
-    success: {
-      main: '#47AF2A'
-    },
-    info: {
-      main: '#28C5EE'
-    },
-    warning: {
-      main: '#FC7138'
-    },
-    error: {
-      main: '#AC9B6D'
-    },
-    brown: {
-      light: '#D0C094',
-      dark: '#695D48'
-    },
-    background: {
-      default: '#F5F7F9',
-      paper: 'hsl(220, 30%, 7%)'
-    },
-    action: {
-      hover: alpha(gray[600], 0.2),
-      selected: alpha(gray[600], 0.3)
-    },
-    baseShadow: 'hsla(220, 30%, 5%, 0.7) 0px 4px 16px 0px, hsla(220, 25%, 10%, 0.8) 0px 8px 16px -5px'
+  light: {
+    palette: {
+      primary: {
+        main: '#081526'
+      },
+      secondary: {
+        main: '#5B6581'
+      },
+      success: {
+        main: '#47AF2A',
+        light: '#47AF2A29'
+      },
+      info: {
+        main: '#28C5EE',
+        light: '#DCF6FC'
+      },
+      warning: {
+        main: '#FC7138',
+        light: '#FC713814'
+      },
+      error: {
+        main: '#AC9B6D',
+        light: '#D0C094',
+        dark: '#695D48'
+      },
+      background: {
+        default: '#F5F7F9',
+        light: '#E4E7EC'
+      },
+      action: {
+        hover: alpha(grey[600], 0.2),
+        selected: alpha(grey[600], 0.3)
+      },
+      baseShadow: 'hsla(220, 30%, 5%, 0.7) 0px 4px 16px 0px, hsla(220, 25%, 10%, 0.8) 0px 8px 16px -5px'
+    }
   }
 }
 
